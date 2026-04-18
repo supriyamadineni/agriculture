@@ -78,6 +78,12 @@ CMD ["echo", "Hello, Docker!"]
 
 cd (path file)
 rename dockerfile.txt Dockerfile
+15 experiment
+FROM alpine:latest
+RUN apk update && apk add nano
+CMD ["/bin/sh"]
+commands
+docker run -it nano-image
 
 docker build -t mycustomimage .
 docker run mycustomimage   
@@ -104,3 +110,5 @@ FROM nginx:latest
 	COPY index.html /usr/share/nginx/html/index.html
 	# Expose port 80
         EXPOSE 80
+docker build -t my-html-app
+docker run -d -p 8080:80 my-html-app
